@@ -11,4 +11,10 @@ app.get('/', (req, res) => res.json({ status: 'ok' }));
 
 app.use('/api/auth', require('./routes/auth.routes'));
 
+app.use('/api', require('./routes/task.routes'));
+
+
+
+
+
 module.exports = app;

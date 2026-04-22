@@ -1,7 +1,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --navbar-height: 70px;
 }
+
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -9,6 +12,8 @@
     --foreground: #ededed;
   }
 }
+
+
 
 html {
   height: 100%;

@@ -1,0 +1,133 @@
+.tasksBoard {
+    border-radius: 15px;
+    width: 100%;
+    align-items: center;
+    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+}
+
+.addTask {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.addTask.wider {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.addTask label {
+    flex: 1;
+}
+
+.addTask input,
+.descriptionArea {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.descriptionArea {
+    resize: none;
+    height: 48px;
+    font-family: inherit;
+}
+
+.descriptionArea.wider {
+    height: 120px;
+}
+
+
+.addTask input:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.addTask button {
+    padding: 0 25px;
+    border-radius: 12px;
+    border: none;
+    background: white;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.addTask button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.addTask button:active {
+    transform: translateY(0);
+}
+
+.filterBar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filterBar button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filterBar button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.filterBar .activeFilter {
+    background: white;
+    color: black;
+    border-color: white
+}
+
+.taskList {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.noTasks {
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 20px;
+}
+
+
+
+@media (max-width: 768px) {
+    .addTask {
+        flex-direction: column;
+    }
+
+
+}

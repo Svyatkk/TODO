@@ -2,7 +2,7 @@
 import { ITodo } from "./todo.interface";
 
 export type IUser = {
-    id?: number;
+    id?: number | undefined;
     email: string;
     name: string;
     password: string;

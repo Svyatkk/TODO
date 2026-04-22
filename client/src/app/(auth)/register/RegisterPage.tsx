@@ -1,70 +1,74 @@
 'use client'
+
 import styles from './styles.module.css'
 import { useState } from "react";
-import { useEffect } from "react";
 import { IUser } from '@/types/user.interface';
 import { authService } from '@/api/auth.service';
-import { useRouter } from 'next/navigation';
+import Link from "next/link";
 import { PAGES_URl } from '@/api/config';
-export default function RegisterForm() {
+import { useRouter } from 'next/navigation';
 
+export default function RegisterForm() {
     const [name, setName] = useState<IUser['name']>('');
     const [email, setEmail] = useState<IUser['email']>('');
     const [password, setPassword] = useState<IUser['password']>('');
     const router = useRouter();
 
-
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
-
         try {
-            const response = await authService.register(name, email, password);
-            console.log('Registration successful:', response);
+            await authService.register(name, email, password);
             router.push(PAGES_URl.MAIN);
         } catch (error) {
             console.error('Registration failed:', error);
+            alert('Помилка реєстрації');
         }
     }
 
 
 
-
     return (
-        <div className={styles.registerForm}>
-
-            <div>
-                <h1>Ласкаво просимо!</h1>
-                <p>Будь ласка, заповніть форму реєстрації</p>
+        <div className={styles.authCard}>
+            <div className={styles.header}>
+                <h1>Реєстрація</h1>
+                <p>Створіть акаунт, щоб почати</p>
             </div>
 
-            <form onSubmit={handleRegister} className={styles.formGroup}>
-
-                <label >
-                    <span>Ім'я</span>
-                    <input onChange={(e) => {
-                        setName(e.target.value)
-                    }} type="text" name="name" placeholder="Введіть ваше ім'я" required />
-                </label>
-
-                <label >
-                    <span>Email</span>
-                    <input onChange={(e) => {
-                        setEmail(e.target.value)
-                    }} type="email" name="email" placeholder="Введіть ваш email" required />
-                </label>
-
-                <label >
-                    <span>Пароль</span>
+            <form onSubmit={handleRegister} className={styles.form}>
+                <div className={styles.inputGroup}>
                     <input
-                        onChange={(e) => {
-                            setPassword(e.target.value)
-                        }} type="password" name="password" placeholder="Введіть ваш пароль" required />
-                </label>
+                        onChange={(e) => setName(e.target.value)}
+                        type="text"
+                        placeholder="Ваше ім'я"
+                        required
+                    />
+                </div>
+
+                <div className={styles.inputGroup}>
+                    <input
+                        onChange={(e) => setEmail(e.target.value)}
+                        type="email"
+                        placeholder="Email"
+                        required
+                    />
+                </div>
+
+                <div className={styles.inputGroup}>
+                    <input
+                        onChange={(e) => setPassword(e.target.value)}
+                        type="password"
+                        placeholder="Пароль"
+                        required
+                    />
+                </div>
 
                 <button className={styles.submitButton} type="submit">Зареєструватися</button>
             </form>
 
-
+            <div className={styles.footer}>
+                <span>Вже маєте акаунт?</span>
+                <Link href={PAGES_URl.LOGIN} className={styles.link}>Увійти</Link>
+            </div>
         </div >
     );
 }
