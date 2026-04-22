@@ -1,0 +1,46 @@
+.registerForm {
+    border: 1px solid white;
+    width: 300px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.formGroup {
+    border: 1px solid white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+}
+
+.formGroup label {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+.formGroup label input {
+    outline: none;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+
+
+.submitButton {
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent;
+    border: 1px solid white;
+}

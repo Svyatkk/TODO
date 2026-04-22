@@ -4,29 +4,33 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
+enum Status {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  password  String
-  name      String?
-  todos     Todo[]
-  createdAt DateTime @default(now())
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  password String
+  name     String?
+  todos    Todo[]
 }
 
 model Todo {
-  id        Int      @id @default(autoincrement())
-  title     String
-  completed Boolean  @default(false)
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int     @id @default(autoincrement())
+  title       String
+  description String?
+  status      Status  @default(TODO)
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
 }
