@@ -1,12 +1,13 @@
 
-export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
+export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE'
+
 
 export type ITodo = {
-    id: number;
+    id?: number;
     title: string;
     description: string;
     status: TaskStatus;
-    userId: number;
+    userId?: number;
 }
 
 

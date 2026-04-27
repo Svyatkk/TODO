@@ -10,8 +10,8 @@
     max-width: 350px;
     backdrop-filter: blur(10px);
     gap: 5px;
-}
 
+}
 
 
 .taskBlock:hover {
@@ -28,10 +28,17 @@
     color: var(--foreground);
 }
 
+
 .description {
     font-size: 0.9rem;
     color: #a0a0a0;
     line-height: 1.5;
+
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+
 }
 
 .statusSelect {

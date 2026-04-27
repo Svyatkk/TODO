@@ -25,18 +25,18 @@ export default function NavBar() {
     }, []);
 
 
+
     return (
         <>
             <nav className={styles.nav}>
-
-                <Link href={PAGES_URl.MAIN} className={styles.logo}>
+                <div className={styles.logo}>
                     TODO
-                </Link>
-
-
+                </div>
                 <div className={styles.blockText}>
-                    {
 
+
+
+                    {
                         user ?
                             (
                                 <div className={styles.blockProfile}>

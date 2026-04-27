@@ -1,71 +1,31 @@
 
 
+import { ITodo } from "@/types/todo.interface";
 import { API_URL } from "./config";
 import { PAGES_URl } from "./config";
-
-
-
+import axios from 'axios'
+//createTask
+//getTasks
 export const taskService = {
     async createTask(title: string, description: string, status: string) {
-        const token = localStorage.getItem('token');
-        const response = await fetch(`${API_URL}/createTask`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({ title, description, status })
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || 'Помилка при створенні таски');
-        }
-
-        const data = await response.json();
-
-        return data;
+        const response = await axios.post<ITodo>(`${API_URL}/createTask`, { title, description, status })
+        return response.data;
 
     },
 
     async getTasks() {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_URL}/getTasks`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || 'Помилка при отриманні тасок');
-        }
-
-        const data = await response.json();
-        return data;
+        const response = await axios.get<ITodo[]>(`${API_URL}/getTasks`, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+        return response.data
     },
-    async changeStatus(status: string, taskId: number) {
+    async changeStatus(status: ITodo['status'], taskId: number) {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_URL}/changeStatus`, {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({ status, taskId })
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || 'Помилка при зміні статусу');
-        }
-
-        const data = await response.json();
-
-
-        return data;
+        const response = await axios.patch<ITodo>(`${API_URL}/changeStatus`, { status, taskId }, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+        return response.data
     },
 
 }

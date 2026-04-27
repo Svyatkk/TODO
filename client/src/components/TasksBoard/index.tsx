@@ -8,7 +8,8 @@ import TaskBlock from '../TaskBlock'
 import { taskService } from '@/api/task.service'
 import { authService } from '@/api/auth.service'
 import { IUser } from '@/types/user.interface'
-
+import { useCreateTask } from '@/hooks/useCreateTask'
+import { useUpdateStatusTask } from '@/hooks/useUpdateStatusTask'
 export default function TasksBoard() {
 
     const [user, setUser] = useState<IUser | null>(null);
@@ -19,6 +20,12 @@ export default function TasksBoard() {
     const [status, setStatus] = useState<ITodo['status']>('TODO')
 
     const [wider, setWider] = useState<boolean | null>(false)
+
+
+    const { mutateAsync: createTaskMutation } = useCreateTask()
+
+    const { mutateAsync: updateTaslMutation } = useUpdateStatusTask()
+
 
 
     const getTasks = async () => {
@@ -52,7 +59,13 @@ export default function TasksBoard() {
             return;
         }
         try {
-            const newTask = await taskService.createTask(taskTitle, description, status);
+            const newTask = await createTaskMutation({
+                title: taskTitle,
+                description,
+                status
+            });
+
+
             setTasks(prev => [...prev, newTask]);
             settaskTitle('');
             setDescription('');
@@ -64,10 +77,19 @@ export default function TasksBoard() {
         }
     }
 
-    const handleUpdateTaskStatus = (taskId: number, newStatus: ITodo['status']) => {
-        setTasks(prev => prev.map(task => 
-            task.id === taskId ? { ...task, status: newStatus } : task
-        ));
+    const handleUpdateTaskStatus = async (taskId: number, newStatus: ITodo['status']) => {
+        try {
+            await updateTaslMutation({
+                id: taskId,
+                status: newStatus
+            } as ITodo);
+
+            setTasks(prev => prev.map(task =>
+                task.id === taskId ? { ...task, status: newStatus } : task
+            ));
+        } catch (error) {
+            console.error('Failed to update task status:', error);
+        }
     }
 
     const filteredTasks = tasks.filter(task => {
@@ -134,9 +156,9 @@ export default function TasksBoard() {
                 <div className={styles.taskList}>
                     {filteredTasks.length > 0 ? (
                         filteredTasks.map(task => (
-                            <TaskBlock 
-                                key={task.id} 
-                                todo={task} 
+                            <TaskBlock
+                                key={task.id}
+                                todo={task}
                                 onStatusUpdate={handleUpdateTaskStatus}
                             />
                         ))
