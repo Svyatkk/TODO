@@ -40,7 +40,7 @@ export default function NavBar() {
                         user ?
                             (
                                 <div className={styles.blockProfile}>
-                                    <Link className={styles.link} href={PAGES_URl.PROFIE}>Профіль</Link>
+                                    <Link className={styles.link} href={PAGES_URl.PROFILE}>Профіль</Link>
                                 </div>
                             )
                             :

@@ -7,13 +7,7 @@ import styles from './styles.module.css'
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { PAGES_URl } from "@/api/config"
-import { Metadata } from "next"
 
-
-export const metadata: Metadata = {
-    title: "Профільм",
-
-};
 
 export default function ProfilePage() {
     const [user, setUser] = useState<IUser | null>(null)

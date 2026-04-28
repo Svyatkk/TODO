@@ -6,7 +6,7 @@ export const PAGES_URl = {
     LOGIN: '/login',
     REGISTER: '/register',
     MAIN: '/',
-    PROFIE: '/profile'
+    PROFILE: '/profile'
 }
 
 

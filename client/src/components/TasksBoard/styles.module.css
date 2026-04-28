@@ -9,6 +9,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(10px);
+
 }
 
 .addTask {
@@ -111,8 +112,8 @@
 .taskList {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
+
+
 }
 
 .noTasks {

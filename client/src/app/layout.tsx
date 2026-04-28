@@ -29,12 +29,14 @@ export default function RootLayout({
 
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
 
-      <Provider>
+      <body>
+        <Provider>
 
-        <NavBar></NavBar>
-        <body>{children}</body>
+          <NavBar></NavBar>
+          {children}
 
-      </Provider>
+        </Provider>
+      </body>
 
     </html>
   );

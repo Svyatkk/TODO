@@ -9,7 +9,8 @@ const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key';
 exports.register = async ({ email, password, name }) => {
     if (!email || !password) {
         const err = new Error('Email та пароль обов\'язкові');
-        err.status = 400; throw err;
+        err.status = 400;
+        throw err;
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
@@ -40,10 +41,18 @@ exports.register = async ({ email, password, name }) => {
 
 
 exports.login = async ({ email, password }) => {
+    console.log('Login attempt for email:', email);
+    if (!email || !password) {
+        const err = new Error('Email та пароль обов\'язкові');
+        err.status = 400;
+        throw err;
+    }
+
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user || !(await bcrypt.compare(password, user.password))) {
         const err = new Error('Невірний email або пароль');
-        err.status = 401; throw err;
+        err.status = 401;
+        throw err;
     }
 
 

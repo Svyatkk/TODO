@@ -6,9 +6,12 @@ import { taskService } from '@/api/task.service'
 type Props = {
     todo: ITodo;
     onStatusUpdate: (id: number, status: ITodo['status']) => void;
+    first?: boolean | false,
+    last?: boolean | false,
+
 }
 
-export default function TaskBlock({ todo, onStatusUpdate }: Props) {
+export default function TaskBlock({ todo, onStatusUpdate, first, last }: Props) {
 
     const handleStatusChange = async (newStatus: ITodo['status']) => {
         try {
@@ -28,10 +31,14 @@ export default function TaskBlock({ todo, onStatusUpdate }: Props) {
         }
     }
 
+
     return (
-        <div className={styles.taskBlock}>
+        <div className={`${styles.taskBlock} ${last ? styles.last : first ? styles.first : ''}`}>
+
+
 
             <h3 className={styles.title}>{todo.title}</h3>
+
 
             <p className={styles.description}>
                 {todo.description || "Опис відсутній..."}

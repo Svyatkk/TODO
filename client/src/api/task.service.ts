@@ -8,7 +8,10 @@ import axios from 'axios'
 //getTasks
 export const taskService = {
     async createTask(title: string, description: string, status: string) {
-        const response = await axios.post<ITodo>(`${API_URL}/createTask`, { title, description, status })
+        const token = localStorage.getItem('token');
+        const response = await axios.post<ITodo>(`${API_URL}/createTask`, { title, description, status }, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
         return response.data;
 
     },
@@ -26,6 +29,7 @@ export const taskService = {
             headers: { Authorization: `Bearer ${token}` }
         })
         return response.data
+
     },
 
 }

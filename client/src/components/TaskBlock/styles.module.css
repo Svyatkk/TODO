@@ -1,18 +1,64 @@
 .taskBlock {
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 20px;
-    border-radius: 16px;
     display: flex;
     flex-direction: column;
     transition: all 0.3s ease;
+
+
     cursor: pointer;
-    max-width: 350px;
+    max-width: 300px;
     backdrop-filter: blur(10px);
     gap: 5px;
+    position: relative;
+}
+
+
+
+.taskBlock::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 50%;
+
+    height: 100%;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-50%);
 
 }
 
+.taskBlock.first::before {
+
+    height: 90%;
+    transform: translateY(-45%);
+
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+
+
+}
+
+
+.taskBlock.last::before {
+
+    height: 90%;
+
+    transform: translateY(-55%);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+
+}
+
+.taskBlock.first {
+    border-top-right-radius: 16px;
+
+}
+
+.taskBlock.last {
+    border-bottom-right-radius: 16px;
+
+}
 
 .taskBlock:hover {
     transform: translateY(-5px);
